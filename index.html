@@ -1,95 +1,413 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>착한구두 12월 캠페인 결과</title>
+<title>26_12 착한구두</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+KR:wght@400;600;700&display=swap">
 <style>
-:root{--paper:#F7F6F2;--ink:#1B1C1F;--ink2:#5A5C62;--line:#DDDCD5;--panel:#fff;--blue:#1E4FD0;--bs:#E4EAFB}
-@media (prefers-color-scheme:dark){:root{--paper:#141518;--ink:#EDECE6;--ink2:#A9A8A0;--line:#2C2D33;--panel:#1C1D22;--blue:#7A9BFF;--bs:#1C2645}}
-body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
-main{max-width:1000px;margin:0 auto;padding:28px 16px 60px}
-h1{font-size:22px;margin:0 0 4px} .sub{color:var(--ink2);margin:0 0 20px}
-.sum{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
-.card b{display:block;font-size:20px;font-variant-numeric:tabular-nums} .card span{color:var(--ink2);font-size:13px}
-h2{font-size:18px;margin:28px 0 8px} h2 small{color:var(--ink2);font-weight:400;font-size:14px}
-.wrap{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px}
-table{border-collapse:collapse;width:100%;min-width:820px}
-th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
-th{font-size:13px;color:var(--ink2);font-weight:600} th.n,td.n{text-align:right;font-variant-numeric:tabular-nums} tr:last-child td{border-bottom:0}
-tfoot td{font-weight:600;background:var(--bs)}
-a{color:var(--blue)} .muted{color:var(--ink2)} .note{color:var(--ink2);font-size:13px;margin-top:28px}
-</style></head><body><main>
-<h1>착한구두 12월 캠페인 결과</h1>
-<p class="sub">인스타그램 조회수 기준 2026-12-21 11:51 · 공유·저장 28건은 12/22 캡처 기준 · 업로드 31건 중 집계 30건 · 지역 9곳</p>
-<div class="sum">
-<div class="card"><b>1,535,970</b><span>총 조회수</span></div>
-<div class="card"><b>51,199</b><span>영상당 평균 조회수</span></div>
-<div class="card"><b>9,961</b><span>좋아요</span></div>
-<div class="card"><b>688</b><span>댓글</span></div>
-<div class="card"><b>13,563</b><span>공유</span></div>
-<div class="card"><b>5,384</b><span>저장 (28건 집계)</span></div>
-<div class="card"><b>8.5</b><span>평균 CPV</span></div>
-<div class="card"><b>635원</b><span>평균 공유+저장당 단가</span></div>
-<div class="card"><b>194,015</b><span>최고 조회수 · @yuura_ii</span></div>
+  :root { --c: #3A7D44; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #fff; color: #111;
+    font-family: 'Noto Sans KR', system-ui, sans-serif;
+    font-size: 15px;
+    padding-inline: max(20px, env(safe-area-inset-left,0px)) max(20px, env(safe-area-inset-right,0px));
+    padding-block: 40px 64px;
+  }
+  .wrap { max-width: 1400px; margin-inline: auto; }
+  .brand { font-family: 'Noto Sans KR', sans-serif; font-size: clamp(40px,12vw,72px); font-weight: 700; letter-spacing: -0.02em; color: var(--c); line-height: 1; display: block; margin-bottom: 6px; }
+  .tagline { font-size: 14px; font-weight: 600; color: #111; margin-bottom: 16px; }
+
+  .city-tabs { display: flex; gap: 6px; margin-bottom: 28px; flex-wrap: wrap; }
+  .city-tab {
+    padding: 7px 18px; border-radius: 20px; font-size: 13px; font-weight: 700;
+    cursor: pointer; border: 2px solid #111; background: #fff; color: #111;
+    font-family: inherit; transition: background .15s, color .15s;
+  }
+  .city-tab.active { background: #111; color: #fff; }
+  .section { display: none; }
+  .section.visible { display: block; }
+
+  .stats-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 10px; margin-bottom: 32px; }
+  @media(min-width:480px){ .stats-grid { grid-template-columns: repeat(3,1fr); } }
+  @media(min-width:720px){ .stats-grid { grid-template-columns: repeat(6,1fr); } }
+  .stat-box { border: 2px solid #111; border-radius: 6px; padding: 14px 14px 12px; }
+  .stat-label { font-size: 12px; font-weight: 600; color: #111; margin-bottom: 6px; }
+  .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: clamp(26px,6vw,34px); letter-spacing: 0.02em; color: #111; line-height: 1; }
+  .stat-num.hi { color: var(--c); }
+  .stat-unit { font-family: 'Noto Sans KR', sans-serif; font-size: 13px; font-weight: 600; margin-left: 2px; }
+
+  .section-title { font-size: 13px; font-weight: 700; letter-spacing: 0.10em; text-transform: uppercase; color: #111; margin-bottom: 10px; }
+  .tbl-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; min-width: 1050px; }
+  thead tr { border-bottom: 2px solid #111; }
+  th { padding: 9px 10px; font-size: 12px; letter-spacing: 0.07em; text-transform: uppercase; color: #111; font-weight: 700; text-align: right; white-space: nowrap; }
+  th.left { text-align: left; }
+  td { padding: 11px 10px; border-bottom: 1px solid #e8e8e8; font-size: 14px; text-align: right; color: #111; vertical-align: middle; white-space: nowrap; }
+  td.left { text-align: left; }
+  td.id-cell { font-weight: 700; white-space: normal; }
+  .badge { display: inline-block; font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 3px; background: var(--c); color: #fff; margin-left: 4px; vertical-align: middle; }
+  .badge-paid { display: inline-block; font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 3px; background: #2e7d32; color: #fff; margin-left: 4px; vertical-align: middle; }
+  .s-done   { display:inline-block; font-size:11px; font-weight:600; padding:2px 7px; border-radius:3px; background:#e8f5e9; color:#2e7d32; white-space:nowrap; }
+  .s-shot   { display:inline-block; font-size:11px; font-weight:600; padding:2px 7px; border-radius:3px; background:#fff3e0; color:#e65100; white-space:nowrap; }
+  .s-guide  { display:inline-block; font-size:11px; font-weight:600; padding:2px 7px; border-radius:3px; background:#e3f2fd; color:#1565c0; white-space:nowrap; }
+  .s-cfm    { display:inline-block; font-size:11px; font-weight:600; padding:2px 7px; border-radius:3px; background:#f3e5f5; color:#6a1b9a; white-space:nowrap; }
+  .u-link { color:#888; text-decoration:none; font-size:12px; font-weight:500; }
+  .u-link:hover { color: var(--c); }
+  .na { color:#bbb; font-size:12px; }
+  tfoot td { padding:13px 10px; border-top:2px solid #111; border-bottom:none; font-size:16px; font-weight:700; text-align:right; color:#111; }
+  tfoot td.left { text-align:left; font-size:13px; letter-spacing:.04em; text-transform:uppercase; }
+
+  .summary-block { margin-bottom: 28px; border: 2px solid #111; border-radius: 8px; overflow: hidden; }
+  .summary-block table { width: 100%; border-collapse: collapse; min-width: 480px; }
+  .summary-block thead tr { background: #111; }
+  .summary-block th { padding: 9px 14px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #fff; text-align: right; white-space: nowrap; }
+  .summary-block th.left { text-align: left; }
+  .summary-block td { padding: 10px 14px; border-bottom: 1px solid #e8e8e8; font-size: 14px; text-align: right; color: #111; white-space: nowrap; }
+  .summary-block td.left { text-align: left; font-weight: 700; }
+  .summary-block tr:last-child td { border-bottom: none; }
+  .summary-total td { background: #f5f5f5; border-top: 2px solid #111 !important; font-weight: 700; font-size: 15px; }
+  .summary-total td.left { color: var(--c); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="brand">착한구두</span>
+  <p class="tagline">26년 12월 인플루언서 캠페인 현황</p>
+  <div class="stats-grid" style="margin-bottom:28px">
+    <div class="stat-box"><div class="stat-label">총 인원</div><div class="stat-num hi">31<span class=stat-unit>명</span></div></div>
+    <div class="stat-box"><div class="stat-label">총 비용</div><div class="stat-num">1,339<span class=stat-unit>만원</span></div></div>
+    <div class="stat-box"><div class="stat-label">총 조회수</div><div class="stat-num">1,535,970</div></div>
+    <div class="stat-box"><div class="stat-label">전체 CPV</div><div class="stat-num">8.5<span class=stat-unit>원</span></div></div>
+    <div class="stat-box"><div class="stat-label">전체 저장공유단가</div><div class="stat-num">635<span class=stat-unit>원</span></div></div>
+  </div>
+  <div class="summary-block">
+    <table>
+      <thead><tr>
+        <th class="left">지점</th>
+        <th>인원</th>
+        <th>총비용</th>
+        <th>평균 CPV</th>
+        <th>평균 저장공유단가</th>
+      </tr></thead>
+      <tbody>
+        <tr><td class="left">광주</td><td>6명</td><td>2,000,000</td><td>5.4원</td><td>219</td></tr>
+        <tr><td class="left">대구</td><td>5명</td><td>1,750,000</td><td>13.0원</td><td>735</td></tr>
+        <tr><td class="left">서울 성수</td><td>3명</td><td>1,750,000</td><td>6.1원</td><td>367</td></tr>
+        <tr><td class="left">홍대</td><td>2명</td><td>1,150,000</td><td>5.6원</td><td>2,106</td></tr>
+        <tr><td class="left">건대</td><td>2명</td><td>1,100,000</td><td>26.2원</td><td>3,704</td></tr>
+        <tr><td class="left">연남</td><td>2명</td><td>750,000</td><td>10.6원</td><td>1,445</td></tr>
+        <tr><td class="left">명동</td><td>2명</td><td>1,000,000</td><td>28.6원</td><td>1,393</td></tr>
+        <tr><td class="left">동탄</td><td>6명</td><td>2,820,000</td><td>10.2원</td><td>1,531</td></tr>
+        <tr><td class="left">강릉</td><td>3명</td><td>1,070,000</td><td>8.2원</td><td>1,231</td></tr>
+      </tbody>
+      <tfoot><tr class="summary-total">
+        <td class="left">합계</td>
+        <td>31명</td>
+        <td>13,390,000</td>
+        <td colspan="2"></td>
+      </tr></tfoot>
+    </table>
+  </div>
+
+  <div class="city-tabs">
+    <button class="city-tab active" data-city="r0">광주</button>
+    <button class="city-tab" data-city="r1">대구</button>
+    <button class="city-tab" data-city="r2">서울 성수</button>
+    <button class="city-tab" data-city="r3">홍대</button>
+    <button class="city-tab" data-city="r4">건대</button>
+    <button class="city-tab" data-city="r5">연남</button>
+    <button class="city-tab" data-city="r6">명동</button>
+    <button class="city-tab" data-city="r7">동탄</button>
+    <button class="city-tab" data-city="r8">강릉</button>
+  </div>
+
+  <!-- 광주 -->
+  <div class="section visible" id="city-r0">
+    <div class="stats-grid">
+      <div class="stat-box"><div class="stat-label">총비용</div><div class="stat-num hi">200<span class=stat-unit>만원</span></div></div>
+      <div class="stat-box"><div class="stat-label">인원</div><div class="stat-num">6<span class=stat-unit>명</span></div></div>
+      <div class="stat-box"><div class="stat-label">평균 CPV</div><div class="stat-num">5.4<span class=stat-unit>원</span></div></div>
+      <div class="stat-box"><div class="stat-label">평균 조회수</div><div class="stat-num">61,890</div></div>
+      <div class="stat-box"><div class="stat-label">저장공유단가</div><div class="stat-num">219<span class=stat-unit>원</span></div></div>
+      <div class="stat-box"><div class="stat-label">조회수 합계</div><div class="stat-num">371,340</div></div>
+    </div>
+    <p class="section-title">인플루언서 리스트</p>
+    <div class="tbl-wrap"><table>
+      <thead><tr>
+        <th class="left" style="width:32px">#</th>
+        <th class="left" style="width:160px">아이디</th>
+        <th class="left" style="width:70px">링크</th>
+        <th class="left" style="width:130px">진행상태</th>
+        <th>단가</th><th>결과CPV</th><th>결과조회수</th><th>결과저장</th><th>결과공유</th><th>결과저장공유단가</th>
+        <th>촬영날짜</th><th>업로드날짜</th>
+        <th class="left" style="width:110px">업로드링크</th><th>입금정보</th>
+      </tr></thead>
+      <tbody>
+        <tr><td class="left">1</td><td class="id-cell left">jollypong_o.o</td><td class="left"><a class="u-link" href="https://www.instagram.com/jollypong_o.o/reels/" target="_blank">인스타 →</a></td><td class="left"><span class="s-done">입금완료</span></td><td>250,000</td><td>4.99</td><td>50,119</td><td>263</td><td>686</td><td>263</td><td>12.4</td><td>12.9</td><td class="left"><a class="u-link" href="https://www.instagram.com/reel/Dguf-w0SuzU/" target="_blank">릴스 →</a></td><td class="na">미측정</td></tr>
+        <tr><td class="left">2</td><td class="id-cell left">adele_1017<span class="badge">선입금</span></td><td class="left"><a class="u-link" href="https://www.instagram.com/adele_1017/reels/" target="_blank">인스타 →</a></td><td class="left"><span class="s-done">입금완료</span></td><td>350,000</td><td>6.32</td><td>55,348</td><td>305</td><td>650</td><td>366</td><td>12.5</td><td>12.11</td><td class="left"><a class="u-link" href="https://www.instagram.com/reel/DgysG_rR6sy/" target="_blank">릴스 →</a></td><td class="na">미측정</td></tr>
+        <tr><td class="left">3</td><td class="id-cell left">gyun_foodstory<span class="badge">선입금</span></td><td class="left"><a class="u-link" href="https://www.instagram.com/gyun_foodstory/reels/" target="_blank">인스타 →</a></td><td class="left"><span class="s-done">업로드완료</span></td><td>200,000</td><td>2.80</td><td>71,326</td><td>150</td><td>521</td><td>298</td><td>12.7</td><td>12.15</td><td class="left"><a class="u-link" href="https://www.instagram.com/reel/Dg98gOLCqsP/" target="_blank">릴스 →</a></td><td>세금계산서</td></tr>
+        <tr><td class="left">4</td><td class="id-cell left">minggeurae<span class="badge">선입금</span></td><td class="left"><a class="u-link" href="https://www.instagram.com/minggeurae/reels/" target="_blank">인스타 →</a></td><td class="left"><span class="s-done">입금완료</span></td><td>400,000</td><td>28.19</td><td>14,187</td><td>33</td><td class="na">미측정</td><td class="na">미측정</td><td>12.9</td><td>12.17</td><td class="left"><a class="u-link" href="https://www.instagram.com/reel/DhCRIfjhNcE/" target="_blank">릴스 →</a></td><td class="na">미측정</td></tr>
+        <tr><td class="left">5</td><td class="id-cell left">ruyuan_food</td><td class="left"><a class="u-link" href="https://www.instagram.com/ruyuan_food/reels/" target="_blank">인스타 →</a></td><td class="left"><span class="s-done">입금완료</span></td><td>500,000</td><td>4.17</td><td>119,865</td><td>734</td><td>2,866</td><td>139</td><td>12.12</td><td>12.15</td><td class="left"><a class="u-link" href="https://www.instagram.com/reel/Dg9f5ZIBa1J/" target="_blank">릴스 →</a></td><td class="na">미측정</td></tr>
+        <tr><td class="left">6</td><td class="id-cell left">ssu.blog_</td><td class="left"><a class="u-link" href="https://www.instagram.com/ssu.blog_/reels/" target="_blank">인스타 →</a></td><td class="left"><span class="s-done">입금완료</span></td><td>300,000</td><td>4.96</td><td>60,495</td><td>230</td><td>908</td><td>264</td><td>12.12</td><td>12.12</td><td class="left"><a class="u-link" href="https://www.instagram.com/reel/Dg1qeKlRnNz/" target="_blank">릴스 →</a></td><td class="na">미측정</td></tr>
+      </tbody>
+      <tfoot><tr><td class="left" colspan="4">total · 6명</td><td>2,000,000</td><td colspan="9"></td></tr></tfoot>
+    </table></div>
+  </div>
+
+  <!-- 대구 -->
+  <div class="section" id="city-r1">
+    <div class="stats-grid">
+      <div class="stat-box"><div class="stat-label">총비용</div><div class="stat-num hi">175<span class=stat-unit>만원</span></div></div>
+      <div class="stat-box"><div class="stat-label">인원</div><div class="stat-num">5<span class=stat-unit>명</span></div></div>
+      <div class="stat-box"><div class="stat-label">평균 CPV</div><div class="stat-num">13.0<span class=stat-unit>원</span></div></div>
+      <div class="stat-box"><div class="stat-label">평균 조회수</div><div class="stat-num">26,839</div></div>
+      <div class="stat-box"><div class="stat-label">저장공유단가</div><div class="stat-num">735<span class=stat-unit>원</span></div></div>
+      <div class="stat-box"><div class="stat-label">조회수 합계</div><div class="stat-num">134,194</div></div>
+    </div>
+    <p class="section-title">인플루언서 리스트</p>
+    <div class="tbl-wrap"><table>
+      <thead><tr>
+        <th class="left" style="width:32px">#</th>
+        <th class="left" style="width:160px">아이디</th>
+        <th class="left" style="width:70px">링크</th>
+        <th class="left" style="width:130px">진행상태</th>
+        <th>단가</th><th>결과CPV</th><th>결과조회수</th><th>결과저장</th><th>결과공유</th><th>결과저장공유단가</th>
+        <th>촬영날짜</th><th>업로드날짜</th>
+        <th class="left" style="width:110px">업로드링크</th><th>입금정보</th>
+      </tr></thead>
+      <tbody>
+        <tr><td class="left">1</td><td class="id-cell left">heredaegu</td><td class="left"><a class="u-link" href="https://www.instagram.com/heredaegu/reels/" target="_blank">인스타 →</a></td><td class="left"><span class="s-done">입금완료</span></td><td>600,000</td><td>13.82</td><td>43,427</td><td>257</td><td>372</td><td>954</td><td class="na">미측정</td><td>12.11</td><td class="left"><a class="u-link" href="https://www.instagram.com/reel/DgytLsmSNcw/" target="_blank">릴스 →</a></td><td class="na">미측정</td></tr>
+        <tr><td class="left">2</td><td class="id-cell left">biniping_</td><td class="left"><a class="u-link" href="https://www.instagram.com/biniping_/reels/" target="_blank">인스타 →</a></td><td class="left"><span class="s-done">입금완료</span></td><td>250,000</td><td>16.27</td><td>15,365</td><td>145</td><td>132</td><td>903</td><td class="na">미측정</td><td>12.12</td><td class="left"><a class="u-link" href="https://www.instagram.com/reel/Dg1ESUiOpLb/" target="_blank">릴스 →</a></td><td class="na">미측정</td></tr>
+        <tr><td class="left">3</td><td class="id-cell left">muk_u_young</td><td class="left"><a class="u-link" href="https://www.instagram.com/muk_u_young/reels/" target="_blank">인스타 →</a></td><td class="left"><span class="s-done">입금완료</span></td><td>300,000</td><td>6.26</td><td>47,939</td><td>52</td><td>993</td><td>287</td><td class="na">미측정</td><td>12.10</td><td class="left"><a class="u-link" href="https://www.instagram.com/p/DgwkzcjzfkN/" target="_blank">릴스 →</a></td><td class="na">미측정</td></tr>
+        <tr><td class="left">4</td><td class="id-cell left">daegu_archive_</td><td class="left"><a class="u-link" href="https://www.instagram.com/daegu_archive_/reels/" target="_blank">인스타 →</a></td><td class="left"><span class="s-done">입금완료</span></td><td>200,000</td><td>15.95</td><td>12,540</td><td>134</td><td>49</td><td>1,093</td><td class="na">미측정</td><td>12.10</td><td class="left"><a class="u-link" href="https://www.instagram.com/reel/DgwIYBft76s/" target="_blank">릴스 →</a></td><td class="na">미측정</td></tr>
+        <tr><td class="left">5</td><td class="id-cell left">jijunghappy</td><td class="left"><a class="u-link" href="https://www.instagram.com/jijunghappy/reels/" target="_blank">인스타 →</a></td><td class="left"><span class="s-done">입금완료</span></td><td>400,000</td><td>26.80</td><td>14,923</td><td>68</td><td>180</td><td>1,613</td><td class="na">미측정</td><td>12.7</td><td class="left"><a class="u-link" href="https://www.instagram.com/reel/Dgo0xvEo-QQ/" target="_blank">릴스 →</a></td><td class="na">미측정</td></tr>
+      </tbody>
+      <tfoot><tr><td class="left" colspan="4">total · 5명</td><td>1,750,000</td><td colspan="9"></td></tr></tfoot>
+    </table></div>
+  </div>
+
+  <!-- 서울 성수 -->
+  <div class="section" id="city-r2">
+    <div class="stats-grid">
+      <div class="stat-box"><div class="stat-label">총비용</div><div class="stat-num hi">175<span class=stat-unit>만원</span></div></div>
+      <div class="stat-box"><div class="stat-label">인원</div><div class="stat-num">3<span class=stat-unit>명</span></div></div>
+      <div class="stat-box"><div class="stat-label">평균 CPV</div><div class="stat-num">6.1<span class=stat-unit>원</span></div></div>
+      <div class="stat-box"><div class="stat-label">평균 조회수</div><div class="stat-num">95,600</div></div>
+      <div class="stat-box"><div class="stat-label">저장공유단가</div><div class="stat-num">367<span class=stat-unit>원</span></div></div>
+      <div class="stat-box"><div class="stat-label">조회수 합계</div><div class="stat-num">286,800</div></div>
+    </div>
+    <p class="section-title">인플루언서 리스트</p>
+    <div class="tbl-wrap"><table>
+      <thead><tr>
+        <th class="left" style="width:32px">#</th>
+        <th class="left" style="width:160px">아이디</th>
+        <th class="left" style="width:70px">링크</th>
+        <th class="left" style="width:130px">진행상태</th>
+        <th>단가</th><th>결과CPV</th><th>결과조회수</th><th>결과저장</th><th>결과공유</th><th>결과저장공유단가</th>
+        <th>촬영날짜</th><th>업로드날짜</th>
+        <th class="left" style="width:110px">업로드링크</th><th>입금정보</th>
+      </tr></thead>
+      <tbody>
+        <tr><td class="left">1</td><td class="id-cell left">juy.note</td><td class="left"><a class="u-link" href="https://www.instagram.com/juy.note/reels/" target="_blank">인스타 →</a></td><td class="left"><span class="s-done">입금완료</span></td><td>400,000</td><td>11.43</td><td>34,986</td><td>118</td><td>196</td><td>1,274</td><td>12.4</td><td>12.10</td><td class="left"><a class="u-link" href="https://www.instagram.com/reel/DgrnVi8zW-N/" target="_blank">릴스 →</a></td><td class="na">미측정</td></tr>
+        <tr><td class="left">2</td><td class="id-cell left">j_o_o_sy</td><td class="left"><a class="u-link" href="https://www.instagram.com/j_o_o_sy/reels/" target="_blank">인스타 →</a></td><td class="left"><span class="s-done">입금완료</span></td><td>350,000</td><td>2.40</td><td>145,546</td><td>1,162</td><td>2,084</td><td>108</td><td>12.7</td><td>12.10</td><td class="left"><a class="u-link" href="https://www.instagram.com/reel/DgwwaAiNOkI/" target="_blank">릴스 →</a></td><td class="na">미측정</td></tr>
+        <tr><td class="left">3</td><td class="id-cell left">gamsung_queen</td><td class="left"><a class="u-link" href="https://www.instagram.com/gamsung_queen/reels/" target="_blank">인스타 →</a></td><td class="left"><span class="s-done">입금완료</span></td><td>1,000,000</td><td>9.41</td><td>106,268</td><td>458</td><td>751</td><td>827</td><td>12.10</td><td>12.15</td><td class="left"><a class="u-link" href="https://www.instagram.com/reel/Dg9gvbRRHxR/" target="_blank">릴스 →</a></td><td class="na">미측정</td></tr>
+      </tbody>
+      <tfoot><tr><td class="left" colspan="4">total · 3명</td><td>1,750,000</td><td colspan="9"></td></tr></tfoot>
+    </table></div>
+  </div>
+
+  <!-- 홍대 -->
+  <div class="section" id="city-r3">
+    <div class="stats-grid">
+      <div class="stat-box"><div class="stat-label">총비용</div><div class="stat-num hi">115<span class=stat-unit>만원</span></div></div>
+      <div class="stat-box"><div class="stat-label">인원</div><div class="stat-num">2<span class=stat-unit>명</span></div></div>
+      <div class="stat-box"><div class="stat-label">평균 CPV</div><div class="stat-num">5.6<span class=stat-unit>원</span></div></div>
+      <div class="stat-box"><div class="stat-label">평균 조회수</div><div class="stat-num">102,183</div></div>
+      <div class="stat-box"><div class="stat-label">저장공유단가</div><div class="stat-num">2,106<span class=stat-unit>원</span></div></div>
+      <div class="stat-box"><div class="stat-label">조회수 합계</div><div class="stat-num">204,366</div></div>
+    </div>
+    <p class="section-title">인플루언서 리스트</p>
+    <div class="tbl-wrap"><table>
+      <thead><tr>
+        <th class="left" style="width:32px">#</th>
+        <th class="left" style="width:160px">아이디</th>
+        <th class="left" style="width:70px">링크</th>
+        <th class="left" style="width:130px">진행상태</th>
+        <th>단가</th><th>결과CPV</th><th>결과조회수</th><th>결과저장</th><th>결과공유</th><th>결과저장공유단가</th>
+        <th>촬영날짜</th><th>업로드날짜</th>
+        <th class="left" style="width:110px">업로드링크</th><th>입금정보</th>
+      </tr></thead>
+      <tbody>
+        <tr><td class="left">1</td><td class="id-cell left">hid_zip</td><td class="left"><a class="u-link" href="https://www.instagram.com/hid_zip/reels/" target="_blank">인스타 →</a></td><td class="left"><span class="s-done">업로드완료</span></td><td>750,000</td><td>72.46</td><td>10,351</td><td>52</td><td>95</td><td>5,102</td><td>12.7</td><td>12.8</td><td class="left"><a class="u-link" href="https://www.instagram.com/reel/Dgr3JCuBtXb/" target="_blank">릴스 →</a></td><td>확인필요</td></tr>
+        <tr><td class="left">2</td><td class="id-cell left">yuura_ii</td><td class="left"><a class="u-link" href="https://www.instagram.com/yuura_ii/reels/" target="_blank">인스타 →</a></td><td class="left"><span class="s-done">입금완료</span></td><td>400,000</td><td>2.06</td><td>194,015</td><td>131</td><td>268</td><td>1,003</td><td>12.9</td><td>12.17</td><td class="left"><a class="u-link" href="https://www.instagram.com/reel/DhDLUBiy9lR/" target="_blank">릴스 →</a></td><td class="na">미측정</td></tr>
+      </tbody>
+      <tfoot><tr><td class="left" colspan="4">total · 2명</td><td>1,150,000</td><td colspan="9"></td></tr></tfoot>
+    </table></div>
+  </div>
+
+  <!-- 건대 -->
+  <div class="section" id="city-r4">
+    <div class="stats-grid">
+      <div class="stat-box"><div class="stat-label">총비용</div><div class="stat-num hi">110<span class=stat-unit>만원</span></div></div>
+      <div class="stat-box"><div class="stat-label">인원</div><div class="stat-num">2<span class=stat-unit>명</span></div></div>
+      <div class="stat-box"><div class="stat-label">평균 CPV</div><div class="stat-num">26.2<span class=stat-unit>원</span></div></div>
+      <div class="stat-box"><div class="stat-label">평균 조회수</div><div class="stat-num">26,677</div></div>
+      <div class="stat-box"><div class="stat-label">저장공유단가</div><div class="stat-num">3,704<span class=stat-unit>원</span></div></div>
+      <div class="stat-box"><div class="stat-label">조회수 합계</div><div class="stat-num">26,677</div></div>
+    </div>
+    <p class="section-title">인플루언서 리스트</p>
+    <div class="tbl-wrap"><table>
+      <thead><tr>
+        <th class="left" style="width:32px">#</th>
+        <th class="left" style="width:160px">아이디</th>
+        <th class="left" style="width:70px">링크</th>
+        <th class="left" style="width:130px">진행상태</th>
+        <th>단가</th><th>결과CPV</th><th>결과조회수</th><th>결과저장</th><th>결과공유</th><th>결과저장공유단가</th>
+        <th>촬영날짜</th><th>업로드날짜</th>
+        <th class="left" style="width:110px">업로드링크</th><th>입금정보</th>
+      </tr></thead>
+      <tbody>
+        <tr><td class="left">1</td><td class="id-cell left">someda._.ily</td><td class="left"><a class="u-link" href="https://www.instagram.com/someda._.ily/reels/" target="_blank">인스타 →</a></td><td class="left"><span class="s-done">입금완료</span></td><td>700,000</td><td>26.24</td><td>26,677</td><td>122</td><td>158</td><td>2,500</td><td>12.5</td><td>12.10</td><td class="left"><a class="u-link" href="https://www.instagram.com/reel/Dgwj7LqTnrM/" target="_blank">릴스 →</a></td><td class="na">미측정</td></tr>
+        <tr><td class="left">2</td><td class="id-cell left">jjupteacher_k</td><td class="left"><a class="u-link" href="https://www.instagram.com/jjupteacher_k/reels/" target="_blank">인스타 →</a></td><td class="left"><span class="s-done">컨펌완료</span></td><td>400,000</td><td class="na">미측정</td><td class="na">미측정</td><td>6</td><td>11</td><td>23,529</td><td>12.9</td><td>12.14</td><td class="left"><a class="u-link" href="https://www.instagram.com/reel/DhNjhe4OsZA/" target="_blank">릴스 →</a></td><td>세금계산서</td></tr>
+      </tbody>
+      <tfoot><tr><td class="left" colspan="4">total · 2명</td><td>1,100,000</td><td colspan="9"></td></tr></tfoot>
+    </table></div>
+  </div>
+
+  <!-- 연남 -->
+  <div class="section" id="city-r5">
+    <div class="stats-grid">
+      <div class="stat-box"><div class="stat-label">총비용</div><div class="stat-num hi">75<span class=stat-unit>만원</span></div></div>
+      <div class="stat-box"><div class="stat-label">인원</div><div class="stat-num">2<span class=stat-unit>명</span></div></div>
+      <div class="stat-box"><div class="stat-label">평균 CPV</div><div class="stat-num">10.6<span class=stat-unit>원</span></div></div>
+      <div class="stat-box"><div class="stat-label">평균 조회수</div><div class="stat-num">35,233</div></div>
+      <div class="stat-box"><div class="stat-label">저장공유단가</div><div class="stat-num">1,445<span class=stat-unit>원</span></div></div>
+      <div class="stat-box"><div class="stat-label">조회수 합계</div><div class="stat-num">70,466</div></div>
+    </div>
+    <p class="section-title">인플루언서 리스트</p>
+    <div class="tbl-wrap"><table>
+      <thead><tr>
+        <th class="left" style="width:32px">#</th>
+        <th class="left" style="width:160px">아이디</th>
+        <th class="left" style="width:70px">링크</th>
+        <th class="left" style="width:130px">진행상태</th>
+        <th>단가</th><th>결과CPV</th><th>결과조회수</th><th>결과저장</th><th>결과공유</th><th>결과저장공유단가</th>
+        <th>촬영날짜</th><th>업로드날짜</th>
+        <th class="left" style="width:110px">업로드링크</th><th>입금정보</th>
+      </tr></thead>
+      <tbody>
+        <tr><td class="left">1</td><td class="id-cell left">hhh___j_y</td><td class="left"><a class="u-link" href="https://www.instagram.com/hhh___j_y/reels/" target="_blank">인스타 →</a></td><td class="left"><span class="s-done">입금완료</span></td><td>500,000</td><td>8.60</td><td>58,159</td><td>169</td><td>177</td><td>1,445</td><td>12.4</td><td>12.9</td><td class="left"><a class="u-link" href="https://www.instagram.com/reel/DguHQ0BTd8i/" target="_blank">릴스 →</a></td><td class="na">미측정</td></tr>
+        <tr><td class="left">2</td><td class="id-cell left">ye._.bbiiii</td><td class="left"><a class="u-link" href="https://www.instagram.com/ye._.bbiiii/reels/" target="_blank">인스타 →</a></td><td class="left"><span class="s-done">입금완료</span></td><td>250,000</td><td>20.31</td><td>12,307</td><td class="na">미측정</td><td>74</td><td class="na">미측정</td><td>12.7</td><td>12.15</td><td class="left"><a class="u-link" href="https://www.instagram.com/reel/Dg7V_khSwh5/" target="_blank">릴스 →</a></td><td class="na">미측정</td></tr>
+      </tbody>
+      <tfoot><tr><td class="left" colspan="4">total · 2명</td><td>750,000</td><td colspan="9"></td></tr></tfoot>
+    </table></div>
+  </div>
+
+  <!-- 명동 -->
+  <div class="section" id="city-r6">
+    <div class="stats-grid">
+      <div class="stat-box"><div class="stat-label">총비용</div><div class="stat-num hi">100<span class=stat-unit>만원</span></div></div>
+      <div class="stat-box"><div class="stat-label">인원</div><div class="stat-num">2<span class=stat-unit>명</span></div></div>
+      <div class="stat-box"><div class="stat-label">평균 CPV</div><div class="stat-num">28.6<span class=stat-unit>원</span></div></div>
+      <div class="stat-box"><div class="stat-label">평균 조회수</div><div class="stat-num">17,501</div></div>
+      <div class="stat-box"><div class="stat-label">저장공유단가</div><div class="stat-num">1,393<span class=stat-unit>원</span></div></div>
+      <div class="stat-box"><div class="stat-label">조회수 합계</div><div class="stat-num">35,002</div></div>
+    </div>
+    <p class="section-title">인플루언서 리스트</p>
+    <div class="tbl-wrap"><table>
+      <thead><tr>
+        <th class="left" style="width:32px">#</th>
+        <th class="left" style="width:160px">아이디</th>
+        <th class="left" style="width:70px">링크</th>
+        <th class="left" style="width:130px">진행상태</th>
+        <th>단가</th><th>결과CPV</th><th>결과조회수</th><th>결과저장</th><th>결과공유</th><th>결과저장공유단가</th>
+        <th>촬영날짜</th><th>업로드날짜</th>
+        <th class="left" style="width:110px">업로드링크</th><th>입금정보</th>
+      </tr></thead>
+      <tbody>
+        <tr><td class="left">1</td><td class="id-cell left">travel_chloee</td><td class="left"><a class="u-link" href="https://www.instagram.com/travel_chloee/reels/" target="_blank">인스타 →</a></td><td class="left"><span class="s-done">입금완료</span></td><td>400,000</td><td>27.11</td><td>14,752</td><td>39</td><td>47</td><td>4,651</td><td>12.5</td><td>12.14</td><td class="left"><a class="u-link" href="https://www.instagram.com/reel/Dg1GdYNTR9g/" target="_blank">릴스 →</a></td><td class="na">미측정</td></tr>
+        <tr><td class="left">2</td><td class="id-cell left">themukeou</td><td class="left"><a class="u-link" href="https://www.instagram.com/themukeou/reels/" target="_blank">인스타 →</a></td><td class="left"><span class="s-done">입금완료</span></td><td>600,000</td><td>29.63</td><td>20,250</td><td>274</td><td>358</td><td>949</td><td>12.9</td><td>12.20</td><td class="left"><a class="u-link" href="https://www.instagram.com/reel/DhKUgI2u2wU/" target="_blank">릴스 →</a></td><td class="na">미측정</td></tr>
+      </tbody>
+      <tfoot><tr><td class="left" colspan="4">total · 2명</td><td>1,000,000</td><td colspan="9"></td></tr></tfoot>
+    </table></div>
+  </div>
+
+  <!-- 동탄 -->
+  <div class="section" id="city-r7">
+    <div class="stats-grid">
+      <div class="stat-box"><div class="stat-label">총비용</div><div class="stat-num hi">282<span class=stat-unit>만원</span></div></div>
+      <div class="stat-box"><div class="stat-label">인원</div><div class="stat-num">6<span class=stat-unit>명</span></div></div>
+      <div class="stat-box"><div class="stat-label">평균 CPV</div><div class="stat-num">10.2<span class=stat-unit>원</span></div></div>
+      <div class="stat-box"><div class="stat-label">평균 조회수</div><div class="stat-num">46,100</div></div>
+      <div class="stat-box"><div class="stat-label">저장공유단가</div><div class="stat-num">1,531<span class=stat-unit>원</span></div></div>
+      <div class="stat-box"><div class="stat-label">조회수 합계</div><div class="stat-num">276,599</div></div>
+    </div>
+    <p class="section-title">인플루언서 리스트</p>
+    <div class="tbl-wrap"><table>
+      <thead><tr>
+        <th class="left" style="width:32px">#</th>
+        <th class="left" style="width:160px">아이디</th>
+        <th class="left" style="width:70px">링크</th>
+        <th class="left" style="width:130px">진행상태</th>
+        <th>단가</th><th>결과CPV</th><th>결과조회수</th><th>결과저장</th><th>결과공유</th><th>결과저장공유단가</th>
+        <th>촬영날짜</th><th>업로드날짜</th>
+        <th class="left" style="width:110px">업로드링크</th><th>입금정보</th>
+      </tr></thead>
+      <tbody>
+        <tr><td class="left">1</td><td class="id-cell left">dongtanfood</td><td class="left"><a class="u-link" href="https://www.instagram.com/dongtanfood/reels/" target="_blank">인스타 →</a></td><td class="left"><span class="s-done">입금완료</span></td><td>700,000</td><td>10.97</td><td>63,802</td><td>165</td><td>298</td><td>1,512</td><td>12.9</td><td>12.10</td><td class="left"><a class="u-link" href="https://www.instagram.com/reel/Dgw_hfQSK7I/" target="_blank">릴스 →</a></td><td class="na">미측정</td></tr>
+        <tr><td class="left">2</td><td class="id-cell left">baebulruh_robins</td><td class="left"><a class="u-link" href="https://www.instagram.com/baebulruh_robins/reels/" target="_blank">인스타 →</a></td><td class="left"><span class="s-done">입금완료</span></td><td>600,000</td><td>18.40</td><td>32,609</td><td>49</td><td>208</td><td>2,335</td><td>12.9</td><td>12.15</td><td class="left"><a class="u-link" href="https://www.instagram.com/reel/Dg9ql7nSc9A/" target="_blank">릴스 →</a></td><td class="na">미측정</td></tr>
+        <tr><td class="left">3</td><td class="id-cell left">e.den_0.0</td><td class="left"><a class="u-link" href="https://www.instagram.com/e.den_0.0/reels/" target="_blank">인스타 →</a></td><td class="left"><span class="s-done">입금완료</span></td><td>400,000</td><td>18.63</td><td>21,470</td><td class="na">미측정</td><td>87</td><td class="na">미측정</td><td>12.12</td><td>12.15</td><td class="left"><a class="u-link" href="https://www.instagram.com/p/Dg9qSotJLX4/" target="_blank">릴스 →</a></td><td class="na">미측정</td></tr>
+        <tr><td class="left">4</td><td class="id-cell left">dongtanhotplace</td><td class="left"><a class="u-link" href="https://www.instagram.com/dongtanhotplace/reels/" target="_blank">인스타 →</a></td><td class="left"><span class="s-done">입금완료</span></td><td>650,000</td><td>7.66</td><td>84,836</td><td class="na">미측정</td><td>357</td><td class="na">미측정</td><td>12.15</td><td>12.14</td><td class="left"><a class="u-link" href="https://www.instagram.com/reel/Dg7US8Ij4Fi/" target="_blank">릴스 →</a></td><td class="na">미측정</td></tr>
+        <tr><td class="left">5</td><td class="id-cell left">hwaseong.eats</td><td class="left"><a class="u-link" href="https://www.instagram.com/hwaseong.eats/reels/" target="_blank">인스타 →</a></td><td class="left"><span class="s-done">입금완료</span></td><td>220,000</td><td>6.85</td><td>32,095</td><td>10</td><td>259</td><td>818</td><td>12.14</td><td>12.16</td><td class="left"><a class="u-link" href="https://www.instagram.com/reel/DhABJdexOtV/" target="_blank">릴스 →</a></td><td class="na">미측정</td></tr>
+        <tr><td class="left">6</td><td class="id-cell left">zzin.foodie</td><td class="left"><a class="u-link" href="https://www.instagram.com/zzin.foodie/reels/" target="_blank">인스타 →</a></td><td class="left"><span class="s-done">입금완료</span></td><td>250,000</td><td>5.98</td><td>41,787</td><td>57</td><td>110</td><td>1,497</td><td>12.15</td><td>12.15</td><td class="left"><a class="u-link" href="https://www.instagram.com/reel/Dg9xIZApc26/" target="_blank">릴스 →</a></td><td class="na">미측정</td></tr>
+      </tbody>
+      <tfoot><tr><td class="left" colspan="4">total · 6명</td><td>2,820,000</td><td colspan="9"></td></tr></tfoot>
+    </table></div>
+  </div>
+
+  <!-- 강릉 -->
+  <div class="section" id="city-r8">
+    <div class="stats-grid">
+      <div class="stat-box"><div class="stat-label">총비용</div><div class="stat-num hi">107<span class=stat-unit>만원</span></div></div>
+      <div class="stat-box"><div class="stat-label">인원</div><div class="stat-num">3<span class=stat-unit>명</span></div></div>
+      <div class="stat-box"><div class="stat-label">평균 CPV</div><div class="stat-num">8.2<span class=stat-unit>원</span></div></div>
+      <div class="stat-box"><div class="stat-label">평균 조회수</div><div class="stat-num">43,509</div></div>
+      <div class="stat-box"><div class="stat-label">저장공유단가</div><div class="stat-num">1,231<span class=stat-unit>원</span></div></div>
+      <div class="stat-box"><div class="stat-label">조회수 합계</div><div class="stat-num">130,526</div></div>
+    </div>
+    <p class="section-title">인플루언서 리스트</p>
+    <div class="tbl-wrap"><table>
+      <thead><tr>
+        <th class="left" style="width:32px">#</th>
+        <th class="left" style="width:160px">아이디</th>
+        <th class="left" style="width:70px">링크</th>
+        <th class="left" style="width:130px">진행상태</th>
+        <th>단가</th><th>결과CPV</th><th>결과조회수</th><th>결과저장</th><th>결과공유</th><th>결과저장공유단가</th>
+        <th>촬영날짜</th><th>업로드날짜</th>
+        <th class="left" style="width:110px">업로드링크</th><th>입금정보</th>
+      </tr></thead>
+      <tbody>
+        <tr><td class="left">1</td><td class="id-cell left">gangneungyangyang.eats</td><td class="left"><a class="u-link" href="https://www.instagram.com/gangneungyangyang.eats/reels/" target="_blank">인스타 →</a></td><td class="left"><span class="s-done">입금완료</span></td><td>270,000</td><td>6.79</td><td>39,771</td><td>10</td><td>270</td><td>964</td><td>12.5</td><td>12.11</td><td class="left"><a class="u-link" href="https://www.instagram.com/reel/DgzECy_vy3w/" target="_blank">릴스 →</a></td><td class="na">미측정</td></tr>
+        <tr><td class="left">2</td><td class="id-cell left">yoonoh_log</td><td class="left"><a class="u-link" href="https://www.instagram.com/yoonoh_log/reels/" target="_blank">인스타 →</a></td><td class="left"><span class="s-done">입금완료</span></td><td>150,000</td><td>4.91</td><td>30,574</td><td>101</td><td>168</td><td>558</td><td>12.9</td><td>12.11</td><td class="left"><a class="u-link" href="https://www.instagram.com/reel/DgzZD9NRQX_/" target="_blank">릴스 →</a></td><td class="na">미측정</td></tr>
+        <tr><td class="left">3</td><td class="id-cell left">hotgangneung</td><td class="left"><a class="u-link" href="https://www.instagram.com/hotgangneung/reels/" target="_blank">인스타 →</a></td><td class="left"><span class="s-done">입금완료</span></td><td>650,000</td><td>10.80</td><td>60,181</td><td>90</td><td>230</td><td>2,031</td><td>12.9</td><td>12.11</td><td class="left"><a class="u-link" href="https://www.instagram.com/reel/Dgy2PoYpDop/" target="_blank">릴스 →</a></td><td class="na">미측정</td></tr>
+      </tbody>
+      <tfoot><tr><td class="left" colspan="4">total · 3명</td><td>1,070,000</td><td colspan="9"></td></tr></tfoot>
+    </table></div>
+  </div>
+
 </div>
-<h2>지역별 요약</h2><div class="wrap"><table><thead><tr><th>지역</th><th class="n">영상</th><th class="n">조회수</th><th class="n">평균 조회수</th><th class="n">좋아요</th><th class="n">댓글</th><th class="n">공유</th><th class="n">저장</th><th class="n">CPV</th><th class="n">공유+저장당 단가</th></tr></thead><tbody>
-<tr><td>광주</td><td class='n'>6</td><td class='n'>371,340</td><td class='n'>61,890</td><td class='n'>2,398</td><td class='n'>117</td><td class='n'>5,631</td><td class='n'>1,715</td><td class='n'>5.4</td><td class='n'>219원</td></tr>
-<tr><td>대구</td><td class='n'>5</td><td class='n'>134,194</td><td class='n'>26,839</td><td class='n'>872</td><td class='n'>136</td><td class='n'>1,726</td><td class='n'>656</td><td class='n'>13.0</td><td class='n'>735원</td></tr>
-<tr><td>서울 성수</td><td class='n'>3</td><td class='n'>286,800</td><td class='n'>95,600</td><td class='n'>3,295</td><td class='n'>84</td><td class='n'>3,031</td><td class='n'>1,738</td><td class='n'>6.1</td><td class='n'>367원</td></tr>
-<tr><td>서울 홍대</td><td class='n'>2</td><td class='n'>204,366</td><td class='n'>102,183</td><td class='n'>1,418</td><td class='n'>57</td><td class='n'>363</td><td class='n'>183</td><td class='n'>5.6</td><td class='n'>2,106원</td></tr>
-<tr><td>서울 건대</td><td class='n'>2</td><td class='n'>26,677</td><td class='n'>26,677</td><td class='n'>235</td><td class='n'>20</td><td class='n'>169</td><td class='n'>128</td><td class='n'>26.2</td><td class='n'>3,704원</td></tr>
-<tr><td>서울 연남</td><td class='n'>2</td><td class='n'>70,466</td><td class='n'>35,233</td><td class='n'>558</td><td class='n'>90</td><td class='n'>251</td><td class='n'>169</td><td class='n'>10.6</td><td class='n'>1,445원</td></tr>
-<tr><td>서울 명동</td><td class='n'>2</td><td class='n'>35,002</td><td class='n'>17,501</td><td class='n'>227</td><td class='n'>29</td><td class='n'>405</td><td class='n'>313</td><td class='n'>28.6</td><td class='n'>1,393원</td></tr>
-<tr><td>동탄</td><td class='n'>6</td><td class='n'>276,599</td><td class='n'>46,100</td><td class='n'>587</td><td class='n'>111</td><td class='n'>1,319</td><td class='n'>281</td><td class='n'>10.2</td><td class='n'>1,531원</td></tr>
-<tr><td>강릉</td><td class='n'>3</td><td class='n'>130,526</td><td class='n'>43,509</td><td class='n'>371</td><td class='n'>44</td><td class='n'>668</td><td class='n'>201</td><td class='n'>8.2</td><td class='n'>1,231원</td></tr>
-</tbody><tfoot><tr><td>합계</td><td class='n'>31</td><td class='n'>1,535,970</td><td class='n'>51,199</td><td class='n'>9,961</td><td class='n'>688</td><td class='n'>13,563</td><td class='n'>5,384</td><td class='n'>8.5</td><td class='n'>635원</td></tr></tfoot></table></div>
-<h2>광주 <small>6건</small></h2><div class='wrap'><table><thead><tr><th>아이디</th><th>업로드일</th><th>영상</th><th class='n'>조회수</th><th class='n'>좋아요</th><th class='n'>댓글</th><th class='n'>공유</th><th class='n'>저장</th><th class='n'>CPV</th><th class='n'>공유+저장당 단가</th></tr></thead><tbody>
-<tr><td><a href='https://www.instagram.com/ruyuan_food/' target='_blank' rel='noopener'>@ruyuan_food</a></td><td>12/15</td><td><a href='https://www.instagram.com/reel/Dg9f5ZIBa1J/' target='_blank' rel='noopener'>영상 보기</a></td><td class='n'>119,865</td><td class='n'>1,038</td><td class='n'>22</td><td class='n'>2,866</td><td class='n'>734</td><td class='n'>4.2</td><td class='n'>139원</td></tr>
-<tr><td><a href='https://www.instagram.com/gyun_foodstory/' target='_blank' rel='noopener'>@gyun_foodstory</a></td><td>12/15</td><td><a href='https://www.instagram.com/reel/Dg98gOLCqsP/' target='_blank' rel='noopener'>영상 보기</a></td><td class='n'>71,326</td><td class='n'>315</td><td class='n'>7</td><td class='n'>521</td><td class='n'>150</td><td class='n'>2.8</td><td class='n'>298원</td></tr>
-<tr><td><a href='https://www.instagram.com/ssu.blog_/' target='_blank' rel='noopener'>@ssu.blog_</a></td><td>12/12</td><td><a href='https://www.instagram.com/reel/Dg1qeKlRnNz/' target='_blank' rel='noopener'>영상 보기</a></td><td class='n'>60,495</td><td class='n'>411</td><td class='n'>39</td><td class='n'>908</td><td class='n'>230</td><td class='n'>5.0</td><td class='n'>264원</td></tr>
-<tr><td><a href='https://www.instagram.com/adele_1017/' target='_blank' rel='noopener'>@adele_1017</a></td><td>12/11</td><td><a href='https://www.instagram.com/reel/DgysG_rR6sy/' target='_blank' rel='noopener'>영상 보기</a></td><td class='n'>55,348</td><td class='n'>365</td><td class='n'>36</td><td class='n'>650</td><td class='n'>305</td><td class='n'>6.3</td><td class='n'>366원</td></tr>
-<tr><td><a href='https://www.instagram.com/jollypong_o.o/' target='_blank' rel='noopener'>@jollypong_o.o</a></td><td>12/9</td><td><a href='https://www.instagram.com/reel/Dguf-w0SuzU/' target='_blank' rel='noopener'>영상 보기</a></td><td class='n'>50,119</td><td class='n'>269</td><td class='n'>11</td><td class='n'>686</td><td class='n'>263</td><td class='n'>5.0</td><td class='n'>263원</td></tr>
-<tr><td><a href='https://www.instagram.com/minggeurae/' target='_blank' rel='noopener'>@minggeurae</a></td><td>12/17</td><td><a href='https://www.instagram.com/reel/DhCRIfjhNcE/' target='_blank' rel='noopener'>영상 보기</a></td><td class='n'>14,187</td><td class='n'><span class='muted'>–</span></td><td class='n'>2</td><td class='n'><span class='muted'>–</span></td><td class='n'>33</td><td class='n'>28.2</td><td class='n'><span class='muted'>–</span></td></tr>
-</tbody></table></div>
-<h2>대구 <small>5건</small></h2><div class='wrap'><table><thead><tr><th>아이디</th><th>업로드일</th><th>영상</th><th class='n'>조회수</th><th class='n'>좋아요</th><th class='n'>댓글</th><th class='n'>공유</th><th class='n'>저장</th><th class='n'>CPV</th><th class='n'>공유+저장당 단가</th></tr></thead><tbody>
-<tr><td><a href='https://www.instagram.com/muk_u_young/' target='_blank' rel='noopener'>@muk_u_young</a></td><td>12/10</td><td><a href='https://www.instagram.com/p/DgwkzcjzfkN/' target='_blank' rel='noopener'>영상 보기</a></td><td class='n'>47,939</td><td class='n'>257</td><td class='n'>94</td><td class='n'>993</td><td class='n'>52</td><td class='n'>6.3</td><td class='n'>287원</td></tr>
-<tr><td><a href='https://www.instagram.com/heredaegu/' target='_blank' rel='noopener'>@heredaegu</a></td><td>12/11</td><td><a href='https://www.instagram.com/reel/DgytLsmSNcw/' target='_blank' rel='noopener'>영상 보기</a></td><td class='n'>43,427</td><td class='n'>228</td><td class='n'>2</td><td class='n'>372</td><td class='n'>257</td><td class='n'>13.8</td><td class='n'>954원</td></tr>
-<tr><td><a href='https://www.instagram.com/biniping_/' target='_blank' rel='noopener'>@biniping_</a></td><td>12/12</td><td><a href='https://www.instagram.com/reel/Dg1ESUiOpLb/' target='_blank' rel='noopener'>영상 보기</a></td><td class='n'>15,365</td><td class='n'>137</td><td class='n'>8</td><td class='n'>132</td><td class='n'>145</td><td class='n'>16.3</td><td class='n'>903원</td></tr>
-<tr><td><a href='https://www.instagram.com/jijunghappy/' target='_blank' rel='noopener'>@jijunghappy</a></td><td>12/7</td><td><a href='https://www.instagram.com/reel/Dgo0xvEo-QQ/' target='_blank' rel='noopener'>영상 보기</a></td><td class='n'>14,923</td><td class='n'>128</td><td class='n'>27</td><td class='n'>180</td><td class='n'>68</td><td class='n'>26.8</td><td class='n'>1,613원</td></tr>
-<tr><td><a href='https://www.instagram.com/daegu_archive_/' target='_blank' rel='noopener'>@daegu_archive_</a></td><td>12/10</td><td><a href='https://www.instagram.com/reel/DgwIYBft76s/' target='_blank' rel='noopener'>영상 보기</a></td><td class='n'>12,540</td><td class='n'>122</td><td class='n'>5</td><td class='n'>49</td><td class='n'>134</td><td class='n'>15.9</td><td class='n'>1,093원</td></tr>
-</tbody></table></div>
-<h2>서울 성수 <small>3건</small></h2><div class='wrap'><table><thead><tr><th>아이디</th><th>업로드일</th><th>영상</th><th class='n'>조회수</th><th class='n'>좋아요</th><th class='n'>댓글</th><th class='n'>공유</th><th class='n'>저장</th><th class='n'>CPV</th><th class='n'>공유+저장당 단가</th></tr></thead><tbody>
-<tr><td><a href='https://www.instagram.com/j_o_o_sy/' target='_blank' rel='noopener'>@j_o_o_sy</a></td><td>12/10</td><td><a href='https://www.instagram.com/reel/DgwwaAiNOkI/' target='_blank' rel='noopener'>영상 보기</a></td><td class='n'>145,546</td><td class='n'>2,402</td><td class='n'>42</td><td class='n'>2,084</td><td class='n'>1,162</td><td class='n'>2.4</td><td class='n'>108원</td></tr>
-<tr><td><a href='https://www.instagram.com/gamsung_queen/' target='_blank' rel='noopener'>@gamsung_queen</a></td><td>12/15</td><td><a href='https://www.instagram.com/reel/Dg9gvbRRHxR/' target='_blank' rel='noopener'>영상 보기</a></td><td class='n'>106,268</td><td class='n'>741</td><td class='n'>24</td><td class='n'>751</td><td class='n'>458</td><td class='n'>9.4</td><td class='n'>827원</td></tr>
-<tr><td><a href='https://www.instagram.com/juy.note/' target='_blank' rel='noopener'>@juy.note</a></td><td>12/10</td><td><a href='https://www.instagram.com/reel/DgrnVi8zW-N/' target='_blank' rel='noopener'>영상 보기</a></td><td class='n'>34,986</td><td class='n'>152</td><td class='n'>18</td><td class='n'>196</td><td class='n'>118</td><td class='n'>11.4</td><td class='n'>1,274원</td></tr>
-</tbody></table></div>
-<h2>서울 홍대 <small>2건</small></h2><div class='wrap'><table><thead><tr><th>아이디</th><th>업로드일</th><th>영상</th><th class='n'>조회수</th><th class='n'>좋아요</th><th class='n'>댓글</th><th class='n'>공유</th><th class='n'>저장</th><th class='n'>CPV</th><th class='n'>공유+저장당 단가</th></tr></thead><tbody>
-<tr><td><a href='https://www.instagram.com/yuura_ii/' target='_blank' rel='noopener'>@yuura_ii</a></td><td>12/17</td><td><a href='https://www.instagram.com/reel/DhDLUBiy9lR/' target='_blank' rel='noopener'>영상 보기</a></td><td class='n'>194,015</td><td class='n'>1,418</td><td class='n'>49</td><td class='n'>268</td><td class='n'>131</td><td class='n'>2.1</td><td class='n'>1,003원</td></tr>
-<tr><td><a href='https://www.instagram.com/hid_zip/' target='_blank' rel='noopener'>@hid_zip</a></td><td>12/8</td><td><a href='https://www.instagram.com/reel/Dgr3JCuBtXb/' target='_blank' rel='noopener'>영상 보기</a></td><td class='n'>10,351</td><td class='n'><span class='muted'>–</span></td><td class='n'>8</td><td class='n'>95</td><td class='n'>52</td><td class='n'>72.5</td><td class='n'>5,102원</td></tr>
-</tbody></table></div>
-<h2>서울 건대 <small>2건</small></h2><div class='wrap'><table><thead><tr><th>아이디</th><th>업로드일</th><th>영상</th><th class='n'>조회수</th><th class='n'>좋아요</th><th class='n'>댓글</th><th class='n'>공유</th><th class='n'>저장</th><th class='n'>CPV</th><th class='n'>공유+저장당 단가</th></tr></thead><tbody>
-<tr><td><a href='https://www.instagram.com/someda._.ily/' target='_blank' rel='noopener'>@someda._.ily</a></td><td>12/10</td><td><a href='https://www.instagram.com/reel/Dgwj7LqTnrM/' target='_blank' rel='noopener'>영상 보기</a></td><td class='n'>26,677</td><td class='n'>183</td><td class='n'>13</td><td class='n'>158</td><td class='n'>122</td><td class='n'>26.2</td><td class='n'>2,500원</td></tr>
-<tr><td><a href='https://www.instagram.com/jjupteacher_k/' target='_blank' rel='noopener'>@jjupteacher_k</a></td><td>12/14</td><td><a href='https://www.instagram.com/reel/DhNjhe4OsZA/' target='_blank' rel='noopener'>영상 보기</a></td><td class='n'><span class='muted'>집계 전</span></td><td class='n'>52</td><td class='n'>7</td><td class='n'>11</td><td class='n'>6</td><td class='n'><span class='muted'>–</span></td><td class='n'>23,529원</td></tr>
-</tbody></table></div>
-<h2>서울 연남 <small>2건</small></h2><div class='wrap'><table><thead><tr><th>아이디</th><th>업로드일</th><th>영상</th><th class='n'>조회수</th><th class='n'>좋아요</th><th class='n'>댓글</th><th class='n'>공유</th><th class='n'>저장</th><th class='n'>CPV</th><th class='n'>공유+저장당 단가</th></tr></thead><tbody>
-<tr><td><a href='https://www.instagram.com/hhh___j_y/' target='_blank' rel='noopener'>@hhh___j_y</a></td><td>12/9</td><td><a href='https://www.instagram.com/reel/DguHQ0BTd8i/' target='_blank' rel='noopener'>영상 보기</a></td><td class='n'>58,159</td><td class='n'>404</td><td class='n'>53</td><td class='n'>177</td><td class='n'>169</td><td class='n'>8.6</td><td class='n'>1,445원</td></tr>
-<tr><td><a href='https://www.instagram.com/ye._.bbiiii/' target='_blank' rel='noopener'>@ye._.bbiiii</a></td><td>12/15</td><td><a href='https://www.instagram.com/reel/Dg7V_khSwh5/' target='_blank' rel='noopener'>영상 보기</a></td><td class='n'>12,307</td><td class='n'>154</td><td class='n'>37</td><td class='n'>74</td><td class='n'><span class='muted'>–</span></td><td class='n'>20.3</td><td class='n'><span class='muted'>–</span></td></tr>
-</tbody></table></div>
-<h2>서울 명동 <small>2건</small></h2><div class='wrap'><table><thead><tr><th>아이디</th><th>업로드일</th><th>영상</th><th class='n'>조회수</th><th class='n'>좋아요</th><th class='n'>댓글</th><th class='n'>공유</th><th class='n'>저장</th><th class='n'>CPV</th><th class='n'>공유+저장당 단가</th></tr></thead><tbody>
-<tr><td><a href='https://www.instagram.com/themukeou/' target='_blank' rel='noopener'>@themukeou</a></td><td>12/20</td><td><a href='https://www.instagram.com/reel/DhKUgI2u2wU/' target='_blank' rel='noopener'>영상 보기</a></td><td class='n'>20,250</td><td class='n'>135</td><td class='n'>7</td><td class='n'>358</td><td class='n'>274</td><td class='n'>29.6</td><td class='n'>949원</td></tr>
-<tr><td><a href='https://www.instagram.com/travel_chloee/' target='_blank' rel='noopener'>@travel_chloee</a></td><td>12/14</td><td><a href='https://www.instagram.com/reel/Dg1GdYNTR9g/' target='_blank' rel='noopener'>영상 보기</a></td><td class='n'>14,752</td><td class='n'>92</td><td class='n'>22</td><td class='n'>47</td><td class='n'>39</td><td class='n'>27.1</td><td class='n'>4,651원</td></tr>
-</tbody></table></div>
-<h2>동탄 <small>6건</small></h2><div class='wrap'><table><thead><tr><th>아이디</th><th>업로드일</th><th>영상</th><th class='n'>조회수</th><th class='n'>좋아요</th><th class='n'>댓글</th><th class='n'>공유</th><th class='n'>저장</th><th class='n'>CPV</th><th class='n'>공유+저장당 단가</th></tr></thead><tbody>
-<tr><td><a href='https://www.instagram.com/dongtanhotplace/' target='_blank' rel='noopener'>@dongtanhotplace</a></td><td>12/14</td><td><a href='https://www.instagram.com/reel/Dg7US8Ij4Fi/' target='_blank' rel='noopener'>영상 보기</a></td><td class='n'>84,836</td><td class='n'>203</td><td class='n'>20</td><td class='n'>357</td><td class='n'><span class='muted'>–</span></td><td class='n'>7.7</td><td class='n'><span class='muted'>–</span></td></tr>
-<tr><td><a href='https://www.instagram.com/dongtanfood/' target='_blank' rel='noopener'>@dongtanfood</a></td><td>12/10</td><td><a href='https://www.instagram.com/reel/Dgw_hfQSK7I/' target='_blank' rel='noopener'>영상 보기</a></td><td class='n'>63,802</td><td class='n'><span class='muted'>–</span></td><td class='n'>13</td><td class='n'>298</td><td class='n'>165</td><td class='n'>11.0</td><td class='n'>1,512원</td></tr>
-<tr><td><a href='https://www.instagram.com/zzin.foodie/' target='_blank' rel='noopener'>@zzin.foodie</a></td><td>12/15</td><td><a href='https://www.instagram.com/reel/Dg9xIZApc26/' target='_blank' rel='noopener'>영상 보기</a></td><td class='n'>41,787</td><td class='n'><span class='muted'>–</span></td><td class='n'>43</td><td class='n'>110</td><td class='n'>57</td><td class='n'>6.0</td><td class='n'>1,497원</td></tr>
-<tr><td><a href='https://www.instagram.com/baebulruh_robins/' target='_blank' rel='noopener'>@baebulruh_robins</a></td><td>12/15</td><td><a href='https://www.instagram.com/reel/Dg9ql7nSc9A/' target='_blank' rel='noopener'>영상 보기</a></td><td class='n'>32,609</td><td class='n'>185</td><td class='n'>6</td><td class='n'>208</td><td class='n'>49</td><td class='n'>18.4</td><td class='n'>2,335원</td></tr>
-<tr><td><a href='https://www.instagram.com/hwaseong.eats/' target='_blank' rel='noopener'>@hwaseong.eats</a></td><td>12/16</td><td><a href='https://www.instagram.com/reel/DhABJdexOtV/' target='_blank' rel='noopener'>영상 보기</a></td><td class='n'>32,095</td><td class='n'>121</td><td class='n'>0</td><td class='n'>259</td><td class='n'>10</td><td class='n'>6.9</td><td class='n'>818원</td></tr>
-<tr><td><a href='https://www.instagram.com/e.den_0.0/' target='_blank' rel='noopener'>@e.den_0.0</a></td><td>12/15</td><td><a href='https://www.instagram.com/p/Dg9qSotJLX4/' target='_blank' rel='noopener'>영상 보기</a></td><td class='n'>21,470</td><td class='n'>78</td><td class='n'>29</td><td class='n'>87</td><td class='n'><span class='muted'>–</span></td><td class='n'>18.6</td><td class='n'><span class='muted'>–</span></td></tr>
-</tbody></table></div>
-<h2>강릉 <small>3건</small></h2><div class='wrap'><table><thead><tr><th>아이디</th><th>업로드일</th><th>영상</th><th class='n'>조회수</th><th class='n'>좋아요</th><th class='n'>댓글</th><th class='n'>공유</th><th class='n'>저장</th><th class='n'>CPV</th><th class='n'>공유+저장당 단가</th></tr></thead><tbody>
-<tr><td><a href='https://www.instagram.com/hotgangneung/' target='_blank' rel='noopener'>@hotgangneung</a></td><td>12/11</td><td><a href='https://www.instagram.com/reel/Dgy2PoYpDop/' target='_blank' rel='noopener'>영상 보기</a></td><td class='n'>60,181</td><td class='n'>118</td><td class='n'>21</td><td class='n'>230</td><td class='n'>90</td><td class='n'>10.8</td><td class='n'>2,031원</td></tr>
-<tr><td><a href='https://www.instagram.com/gangneungyangyang.eats/' target='_blank' rel='noopener'>@gangneungyangyang.eats</a></td><td>12/11</td><td><a href='https://www.instagram.com/reel/DgzECy_vy3w/' target='_blank' rel='noopener'>영상 보기</a></td><td class='n'>39,771</td><td class='n'>141</td><td class='n'>0</td><td class='n'>270</td><td class='n'>10</td><td class='n'>6.8</td><td class='n'>964원</td></tr>
-<tr><td><a href='https://www.instagram.com/yoonoh_log/' target='_blank' rel='noopener'>@yoonoh_log</a></td><td>12/11</td><td><a href='https://www.instagram.com/reel/DgzZD9NRQX_/' target='_blank' rel='noopener'>영상 보기</a></td><td class='n'>30,574</td><td class='n'>112</td><td class='n'>23</td><td class='n'>168</td><td class='n'>101</td><td class='n'>4.9</td><td class='n'>558원</td></tr>
-</tbody></table></div>
-<p class='note'>– 표시는 시트에 값이 비어 있는 칸입니다(좋아요 숨김 등). 평균 조회수는 집계된 영상만으로 계산했습니다. CPV는 단가 ÷ 조회수, 공유+저장당 단가는 단가 ÷ (공유+저장)이며, 평균은 값이 있는 영상의 합계로 계산했습니다.</p></main></body></html>
+<script>
+  document.querySelectorAll('.city-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.city-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('visible'));
+      tab.classList.add('active');
+      document.getElementById('city-' + tab.dataset.city).classList.add('visible');
+    });
+  });
+</script>
+</body>
+</html>
